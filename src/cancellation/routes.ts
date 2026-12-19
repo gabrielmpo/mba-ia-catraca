@@ -1,7 +1,6 @@
 import type { Express, NextFunction, Request, Response } from "express";
-import { toEventView } from "../events/present.js";
+import { renderEventManagePage } from "../events/manage-page.js";
 import { loadOwnedEvent, renderNotFound } from "../events/owned.js";
-import { eventToFormValues } from "../events/validate.js";
 import { cancelPublishedEvent } from "./cancel.js";
 
 function asyncHandler(
@@ -28,14 +27,7 @@ async function renderManage(
   status: number,
   error: string,
 ): Promise<void> {
-  const view = await toEventView(event);
-  res.status(status).render("organizer/event-manage", {
-    title: "Gestão do evento",
-    currentUser: req.currentUser ?? null,
-    event: view,
-    error,
-    values: eventToFormValues(event),
-  });
+  await renderEventManagePage(req, res, event, { status, error });
 }
 
 export function registerCancellationRoutes(app: Express): void {

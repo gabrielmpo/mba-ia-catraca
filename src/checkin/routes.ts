@@ -1,7 +1,6 @@
 import type { Express, NextFunction, Request, Response } from "express";
+import { renderEventManagePage } from "../events/manage-page.js";
 import { loadOwnedEvent, renderNotFound } from "../events/owned.js";
-import { toEventView } from "../events/present.js";
-import { eventToFormValues } from "../events/validate.js";
 import { checkInByCode } from "./service.js";
 
 function asyncHandler(
@@ -30,15 +29,7 @@ async function renderManagePage(
   if (!event) {
     return;
   }
-  const view = await toEventView(event);
-  res.status(200).render("organizer/event-manage", {
-    title: "Gestão do evento",
-    currentUser: req.currentUser ?? null,
-    event: view,
-    error: null,
-    values: eventToFormValues(event),
-    checkinMessage,
-  });
+  await renderEventManagePage(req, res, event, { checkinMessage });
 }
 
 export function registerCheckinRoutes(app: Express): void {
