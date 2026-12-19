@@ -1,4 +1,23 @@
 <%- include("partials/header") %>
 <h1>Catraca</h1>
 <p>Venda de ingressos para eventos pequenos.</p>
+<% if (events.length === 0) { %>
+  <p>Nenhum evento publicado no momento.</p>
+<% } else { %>
+  <ul class="event-list">
+    <% events.forEach(function (event) { %>
+      <li class="event-card">
+        <h2><a href="/events/<%= event.id %>"><%= event.name %></a></h2>
+        <p><strong>Data:</strong> <%= event.startsAtDisplay %></p>
+        <p><strong>Local:</strong> <%= event.location %></p>
+        <p><strong>Preço:</strong> <%= event.priceDisplay %></p>
+        <p><strong>Lotação:</strong> <%= event.capacity %></p>
+        <p><strong>Vagas disponíveis:</strong> <%= event.availableSeats %></p>
+        <% if (event.availableSeats === 0) { %>
+          <p>Ingressos esgotados</p>
+        <% } %>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
 <%- include("partials/footer") %>

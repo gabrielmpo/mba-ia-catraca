@@ -1,0 +1,14 @@
+<%- include("partials/header") %>
+<article>
+  <h1><%= event.name %></h1>
+  <p><strong>Data:</strong> <%= event.startsAtDisplay %></p>
+  <p><strong>Local:</strong> <%= event.location %></p>
+  <p><strong>Preço:</strong> <%= event.priceDisplay %></p>
+  <p><strong>Lotação:</strong> <%= event.capacity %></p>
+  <p><strong>Vagas disponíveis:</strong> <%= event.availableSeats %></p>
+  <% if (event.availableSeats === 0) { %>
+    <p>Ingressos esgotados</p>
+  <% } %>
+</article>
+<p><a href="/">Voltar à vitrine</a></p>
+<%- include("partials/footer") %>

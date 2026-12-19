@@ -1,0 +1,21 @@
+<% if (error) { %>
+  <p class="error" data-testid="form-error"><%= error %></p>
+<% } %>
+<form method="post" action="<%= action %>">
+  <label for="name">Nome</label>
+  <input id="name" name="name" type="text" value="<%= values.name || "" %>" required />
+
+  <label for="startsAt">Data e hora</label>
+  <input id="startsAt" name="startsAt" type="datetime-local" value="<%= values.startsAt || "" %>" required />
+
+  <label for="location">Local</label>
+  <input id="location" name="location" type="text" value="<%= values.location || "" %>" required />
+
+  <label for="capacity">Lotação</label>
+  <input id="capacity" name="capacity" type="number" min="1" step="1" value="<%= values.capacity || "" %>" required />
+
+  <label for="price">Preço (R$)</label>
+  <input id="price" name="price" type="text" inputmode="decimal" value="<%= values.price || "" %>" required />
+
+  <button class="primary" type="submit"><%= submitLabel %></button>
+</form>

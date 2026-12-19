@@ -1,0 +1,19 @@
+<%- include("../partials/header") %>
+<h1>Meus eventos</h1>
+<p><a href="/organizer/events/new">Criar evento</a></p>
+<% if (events.length === 0) { %>
+  <p>Você ainda não criou eventos.</p>
+<% } else { %>
+  <ul>
+    <% events.forEach(function (event) { %>
+      <li>
+        <a href="/organizer/events/<%= event.id %>"><%= event.name %></a>
+        — <%= event.statusLabel %>
+        — <%= event.startsAtDisplay %>
+        — <%= event.location %>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+<p><a href="/organizer">Voltar à área do organizador</a></p>
+<%- include("../partials/footer") %>

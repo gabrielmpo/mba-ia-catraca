@@ -1,0 +1,52 @@
+<%- include("../partials/header") %>
+<h1>Gestão do evento</h1>
+<p><strong><%= event.name %></strong></p>
+<dl>
+  <dt>Status</dt>
+  <dd><%= event.statusLabel %></dd>
+  <dt>Data e hora</dt>
+  <dd><%= event.startsAtDisplay %></dd>
+  <dt>Local</dt>
+  <dd><%= event.location %></dd>
+  <dt>Lotação</dt>
+  <dd><%= event.capacity %></dd>
+  <dt>Vagas ocupadas</dt>
+  <dd><%= event.occupiedSeats %></dd>
+  <dt>Vagas disponíveis</dt>
+  <dd><%= event.availableSeats %></dd>
+  <dt>Preço</dt>
+  <dd><%= event.priceDisplay %></dd>
+</dl>
+
+<% if (error) { %>
+  <p class="error" data-testid="form-error"><%= error %></p>
+<% } %>
+
+<% if (event.status === "cancelled") { %>
+  <p>Este evento foi cancelado e não pode ser editado nem publicado.</p>
+<% } else { %>
+  <h2>Editar evento</h2>
+  <%- include("event-form", { action: "/organizer/events/" + event.id + "/edit", submitLabel: "Salvar alterações", error: null, values: values }) %>
+
+  <% if (event.status === "draft") { %>
+    <h2>Publicar</h2>
+    <form method="post" action="/organizer/events/<%= event.id %>/publish">
+      <button class="primary" type="submit">Publicar evento</button>
+    </form>
+  <% } else { %>
+    <p>Este evento já está publicado.</p>
+  <% } %>
+<% } %>
+
+<section id="checkin-slot" hidden>
+  <!-- F04 acrescenta o check-in nesta página. -->
+</section>
+<section id="cancel-slot" hidden>
+  <!-- F05 acrescenta o cancelamento nesta página. -->
+</section>
+<section id="dashboard-slot" hidden>
+  <!-- F06 acrescenta o painel nesta página. -->
+</section>
+
+<p><a href="/organizer/events">Voltar à lista</a></p>
+<%- include("../partials/footer") %>

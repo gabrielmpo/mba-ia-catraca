@@ -1,0 +1,6 @@
+<%- include("../partials/header") %>
+<h1>Criar evento</h1>
+<p>O evento nasce como rascunho e só aparece na vitrine depois de publicado.</p>
+<%- include("event-form", { action: "/organizer/events/new", submitLabel: "Salvar rascunho", error: error, values: values }) %>
+<p><a href="/organizer/events">Voltar à lista</a></p>
+<%- include("../partials/footer") %>
