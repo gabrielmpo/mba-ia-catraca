@@ -11,13 +11,13 @@
   "features": {
     "F01": {
       "name": "Fundação, Autenticação, Seed e Isolamento de Acesso",
-      "status": "pending",
+      "status": "done",
       "wave": 1,
       "dependsOn": [],
       "spec": "docs/features/F01-auth-foundation/spec.md",
       "plan": "docs/features/F01-auth-foundation/plan.md",
       "contract": "docs/features/F01-auth-foundation/contract.md",
-      "latestEvaluationReport": null
+      "latestEvaluationReport": "docs/features/F01-auth-foundation/eval-01.md"
     },
     "F02": {
       "name": "Gestão de Eventos, Vitrine Pública e Listagem de Parceiros",
