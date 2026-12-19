@@ -9,6 +9,18 @@
   <% if (event.availableSeats === 0) { %>
     <p>Ingressos esgotados</p>
   <% } %>
+  <% if (typeof error !== "undefined" && error) { %>
+    <p class="error" data-testid="form-error"><%= error %></p>
+  <% } %>
+  <% if (currentUser && currentUser.role === "participant" && event.availableSeats > 0) { %>
+    <form method="post" action="/events/<%= event.id %>/purchase">
+      <label for="cardNumber">Número do cartão</label>
+      <input id="cardNumber" name="cardNumber" inputmode="numeric" autocomplete="cc-number" value="<%= typeof cardNumber !== "undefined" ? cardNumber : "" %>" />
+      <button class="primary" type="submit">Comprar ingresso</button>
+    </form>
+  <% } else if (!currentUser) { %>
+    <p><a href="/login">Entrar para comprar</a></p>
+  <% } %>
 </article>
 <p><a href="/">Voltar à vitrine</a></p>
 <%- include("partials/footer") %>

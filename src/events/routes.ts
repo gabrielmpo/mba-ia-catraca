@@ -64,6 +64,8 @@ export function registerEventRoutes(app: Express): void {
         title: event.name,
         currentUser: req.currentUser ?? null,
         event: await toEventView(event),
+        error: null,
+        cardNumber: "",
       });
     }),
   );

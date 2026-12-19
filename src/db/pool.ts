@@ -3,5 +3,7 @@ import { config } from "../config.js";
 
 export const pool = new pg.Pool({
   connectionString: config.databaseUrl,
-  connectionTimeoutMillis: 5000,
+  // 30 concurrent purchases each hold a client for the R07 transaction.
+  max: 40,
+  connectionTimeoutMillis: 10000,
 });

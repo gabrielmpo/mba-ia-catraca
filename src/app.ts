@@ -23,6 +23,7 @@ import {
 } from "./auth/users.js";
 import { verifyPassword } from "./lib/password.js";
 import { registerEventRoutes } from "./events/routes.js";
+import { registerPurchaseRoutes } from "./purchases/routes.js";
 
 function asyncHandler(
   handler: (req: Request, res: Response, next: NextFunction) => Promise<void>,
@@ -189,6 +190,7 @@ export function createApp() {
   app.use("/api/partner", requirePartnerApiKey);
 
   registerEventRoutes(app);
+  registerPurchaseRoutes(app);
 
   app.use((req, res) => {
     if (req.path.startsWith("/api/")) {
