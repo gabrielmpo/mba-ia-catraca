@@ -22,6 +22,7 @@ import {
   normalizeEmail,
 } from "./auth/users.js";
 import { verifyPassword } from "./lib/password.js";
+import { registerCheckinRoutes } from "./checkin/routes.js";
 import { registerEventRoutes } from "./events/routes.js";
 import { registerPurchaseRoutes } from "./purchases/routes.js";
 
@@ -191,6 +192,7 @@ export function createApp() {
 
   registerEventRoutes(app);
   registerPurchaseRoutes(app);
+  registerCheckinRoutes(app);
 
   app.use((req, res) => {
     if (req.path.startsWith("/api/")) {
