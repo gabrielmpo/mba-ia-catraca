@@ -41,13 +41,13 @@
     },
     "F04": {
       "name": "Check-in de Ingressos na Página de Gestão",
-      "status": "pending",
+      "status": "done",
       "wave": 4,
       "dependsOn": ["F01", "F02", "F03"],
       "spec": "docs/features/F04-checkin/spec.md",
       "plan": "docs/features/F04-checkin/plan.md",
       "contract": "docs/features/F04-checkin/contract.md",
-      "latestEvaluationReport": null
+      "latestEvaluationReport": "docs/features/F04-checkin/eval-01.md"
     },
     "F05": {
       "name": "Cancelamento Irreversível de Evento e Estorno/Cancelamento em Lote",
