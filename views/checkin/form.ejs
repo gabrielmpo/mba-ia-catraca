@@ -1,0 +1,11 @@
+<section id="checkin-slot">
+  <h2>Check-in</h2>
+  <% if (typeof checkinMessage !== "undefined" && checkinMessage) { %>
+    <p data-testid="checkin-message"><%= checkinMessage %></p>
+  <% } %>
+  <form method="post" action="/organizer/events/<%= event.id %>/checkin">
+    <label for="code">Código do ingresso</label>
+    <input id="code" name="code" type="text" autocomplete="off" />
+    <button class="primary" type="submit">Fazer check-in</button>
+  </form>
+</section>
