@@ -7,5 +7,8 @@ export default defineConfig({
     fileParallelism: false,
     hookTimeout: 30000,
     testTimeout: 30000,
+    env: {
+      GATEWAY_DELAY_SCALE: "0.01",
+    },
   },
 });

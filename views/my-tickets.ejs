@@ -1,0 +1,16 @@
+<%- include("partials/header") %>
+<h1>Meus ingressos</h1>
+<% if (tickets.length === 0) { %>
+  <p>Você ainda não comprou ingressos.</p>
+<% } else { %>
+  <ul class="event-list">
+    <% tickets.forEach(function (ticket) { %>
+      <li class="event-card" data-testid="ticket-row">
+        <p><strong>Evento:</strong> <%= ticket.event_name %></p>
+        <p><strong>Status:</strong> <%= ticket.statusLabel %></p>
+        <p><strong>Código:</strong> <%= ticket.code %></p>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+<%- include("partials/footer") %>

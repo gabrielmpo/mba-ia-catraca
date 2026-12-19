@@ -31,13 +31,13 @@
     },
     "F03": {
       "name": "Compras, Controle de Concorrência (R07), Gateway Simulado e API de Compras/Ingressos",
-      "status": "pending",
+      "status": "done",
       "wave": 3,
       "dependsOn": ["F01", "F02"],
       "spec": "docs/features/F03-purchases-gateway/spec.md",
       "plan": "docs/features/F03-purchases-gateway/plan.md",
       "contract": "docs/features/F03-purchases-gateway/contract.md",
-      "latestEvaluationReport": null
+      "latestEvaluationReport": "docs/features/F03-purchases-gateway/eval-01.md"
     },
     "F04": {
       "name": "Check-in de Ingressos na Página de Gestão",
