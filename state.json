@@ -1,0 +1,73 @@
+{
+  "project": "Catraca",
+  "updatedAt": "2026-12-19",
+  "waves": {
+    "1": ["F01"],
+    "2": ["F02"],
+    "3": ["F03"],
+    "4": ["F04", "F05"],
+    "5": ["F06"]
+  },
+  "features": {
+    "F01": {
+      "name": "Fundação, Autenticação, Seed e Isolamento de Acesso",
+      "status": "pending",
+      "wave": 1,
+      "dependsOn": [],
+      "spec": "docs/features/F01-auth-foundation/spec.md",
+      "plan": "docs/features/F01-auth-foundation/plan.md",
+      "contract": "docs/features/F01-auth-foundation/contract.md",
+      "latestEvaluationReport": null
+    },
+    "F02": {
+      "name": "Gestão de Eventos, Vitrine Pública e Listagem de Parceiros",
+      "status": "pending",
+      "wave": 2,
+      "dependsOn": ["F01"],
+      "spec": "docs/features/F02-events-showcase/spec.md",
+      "plan": "docs/features/F02-events-showcase/plan.md",
+      "contract": "docs/features/F02-events-showcase/contract.md",
+      "latestEvaluationReport": null
+    },
+    "F03": {
+      "name": "Compras, Controle de Concorrência (R07), Gateway Simulado e API de Compras/Ingressos",
+      "status": "pending",
+      "wave": 3,
+      "dependsOn": ["F01", "F02"],
+      "spec": "docs/features/F03-purchases-gateway/spec.md",
+      "plan": "docs/features/F03-purchases-gateway/plan.md",
+      "contract": "docs/features/F03-purchases-gateway/contract.md",
+      "latestEvaluationReport": null
+    },
+    "F04": {
+      "name": "Check-in de Ingressos na Página de Gestão",
+      "status": "pending",
+      "wave": 4,
+      "dependsOn": ["F01", "F02", "F03"],
+      "spec": "docs/features/F04-checkin/spec.md",
+      "plan": "docs/features/F04-checkin/plan.md",
+      "contract": "docs/features/F04-checkin/contract.md",
+      "latestEvaluationReport": null
+    },
+    "F05": {
+      "name": "Cancelamento Irreversível de Evento e Estorno/Cancelamento em Lote",
+      "status": "pending",
+      "wave": 4,
+      "dependsOn": ["F01", "F02", "F03"],
+      "spec": "docs/features/F05-cancellation/spec.md",
+      "plan": "docs/features/F05-cancellation/plan.md",
+      "contract": "docs/features/F05-cancellation/contract.md",
+      "latestEvaluationReport": null
+    },
+    "F06": {
+      "name": "Painel de Métricas e Receita do Evento",
+      "status": "pending",
+      "wave": 5,
+      "dependsOn": ["F01", "F02", "F03", "F04", "F05"],
+      "spec": "docs/features/F06-dashboard/spec.md",
+      "plan": "docs/features/F06-dashboard/plan.md",
+      "contract": "docs/features/F06-dashboard/contract.md",
+      "latestEvaluationReport": null
+    }
+  }
+}
