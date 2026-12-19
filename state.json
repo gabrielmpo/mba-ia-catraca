@@ -51,13 +51,13 @@
     },
     "F05": {
       "name": "Cancelamento Irreversível de Evento e Estorno/Cancelamento em Lote",
-      "status": "pending",
+      "status": "done",
       "wave": 4,
       "dependsOn": ["F01", "F02", "F03"],
       "spec": "docs/features/F05-cancellation/spec.md",
       "plan": "docs/features/F05-cancellation/plan.md",
       "contract": "docs/features/F05-cancellation/contract.md",
-      "latestEvaluationReport": null
+      "latestEvaluationReport": "docs/features/F05-cancellation/eval-01.md"
     },
     "F06": {
       "name": "Painel de Métricas e Receita do Evento",
