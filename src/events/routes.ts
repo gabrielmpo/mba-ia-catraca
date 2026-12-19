@@ -2,6 +2,7 @@ import type { Express, NextFunction, Request, Response } from "express";
 import { withTransaction } from "../db/tx.js";
 import { formatStartsAtApi } from "../lib/datetime.js";
 import { availableSeats, occupiedSeats } from "../lib/seats.js";
+import { renderEventManagePage } from "./manage-page.js";
 import { loadOwnedEvent, renderNotFound } from "./owned.js";
 import { toEventView, toEventViews } from "./present.js";
 import {
@@ -14,7 +15,6 @@ import {
   updateEvent,
 } from "./store.js";
 import {
-  eventToFormValues,
   readEventForm,
   rejectCapacityBelowOccupied,
   validateEventInput,
@@ -121,14 +121,7 @@ export function registerEventRoutes(app: Express): void {
       if (!event) {
         return;
       }
-      const view = await toEventView(event);
-      res.render("organizer/event-manage", {
-        title: "Gestão do evento",
-        currentUser: req.currentUser ?? null,
-        event: view,
-        error: null,
-        values: eventToFormValues(event),
-      });
+      await renderEventManagePage(req, res, event);
     }),
   );
 
@@ -149,11 +142,8 @@ export function registerEventRoutes(app: Express): void {
         error: string | null,
         event = owned,
       ) => {
-        const view = await toEventView(event);
-        res.status(status).render("organizer/event-manage", {
-          title: "Gestão do evento",
-          currentUser: req.currentUser ?? null,
-          event: view,
+        await renderEventManagePage(req, res, event, {
+          status,
           error,
           values,
         });
@@ -223,13 +213,9 @@ export function registerEventRoutes(app: Express): void {
       }
 
       if (owned.status === "cancelled") {
-        const view = await toEventView(owned);
-        res.status(400).render("organizer/event-manage", {
-          title: "Gestão do evento",
-          currentUser: req.currentUser ?? null,
-          event: view,
+        await renderEventManagePage(req, res, owned, {
+          status: 400,
           error: "Evento cancelado não pode ser publicado.",
-          values: eventToFormValues(owned),
         });
         return;
       }
@@ -257,13 +243,9 @@ export function registerEventRoutes(app: Express): void {
         return;
       }
       if (published.status === "cancelled") {
-        const view = await toEventView(published);
-        res.status(400).render("organizer/event-manage", {
-          title: "Gestão do evento",
-          currentUser: req.currentUser ?? null,
-          event: view,
+        await renderEventManagePage(req, res, published, {
+          status: 400,
           error: "Evento cancelado não pode ser publicado.",
-          values: eventToFormValues(published),
         });
         return;
       }
