@@ -1,0 +1,17 @@
+<%- include("partials/header") %>
+<h1>Cadastrar</h1>
+<p>Crie sua conta de participante com nome, e-mail e senha.</p>
+<% if (error) { %>
+  <p class="error" data-testid="form-error"><%= error %></p>
+<% } %>
+<form method="post" action="/register">
+  <label for="name">Nome</label>
+  <input id="name" name="name" type="text" value="<%= values.name || "" %>" required />
+  <label for="email">E-mail</label>
+  <input id="email" name="email" type="email" value="<%= values.email || "" %>" required />
+  <label for="password">Senha</label>
+  <input id="password" name="password" type="password" required />
+  <button class="primary" type="submit">Cadastrar</button>
+</form>
+<p>Já tem conta? <a href="/login">Entrar</a>.</p>
+<%- include("partials/footer") %>

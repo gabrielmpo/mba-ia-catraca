@@ -1,5 +1,6 @@
 import { pool } from "./pool.js";
 import { hashPassword } from "../lib/password.js";
+import { normalizeEmail } from "../auth/users.js";
 
 const SEED_USERS = [
   {
@@ -31,7 +32,13 @@ export async function seed(): Promise<void> {
       `INSERT INTO users (id, name, email, password_hash, role)
        VALUES ($1, $2, $3, $4, $5)
        ON CONFLICT (email) DO NOTHING`,
-      [user.id, user.name, user.email, passwordHash, user.role],
+      [
+        user.id,
+        user.name,
+        normalizeEmail(user.email),
+        passwordHash,
+        user.role,
+      ],
     );
   }
 }
