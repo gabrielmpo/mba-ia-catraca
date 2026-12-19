@@ -1,7 +1,8 @@
 import type { PoolClient } from "pg";
 import { withTransaction } from "../db/tx.js";
 import { lockOwnedEvent } from "../events/store.js";
-import type { EventRecord } from "../events/types.js";
+import type { EventRecord, EventStatus } from "../events/types.js";
+import type { TicketStatus } from "../purchases/store.js";
 
 export type CancelEventResult =
   | { ok: true; event: EventRecord }
@@ -10,6 +11,30 @@ export type CancelEventResult =
   | { ok: false; reason: "already_cancelled"; event: EventRecord };
 
 type Queryable = Pick<PoolClient, "query">;
+
+export function cancellationRejection(
+  status: EventStatus,
+): "already_cancelled" | "not_published" | null {
+  if (status === "cancelled") {
+    return "already_cancelled";
+  }
+  if (status !== "published") {
+    return "not_published";
+  }
+  return null;
+}
+
+export function ticketStatusAfterEventCancel(
+  status: TicketStatus,
+): TicketStatus {
+  if (status === "pending") {
+    return "cancelled";
+  }
+  if (status === "confirmed") {
+    return "refunded";
+  }
+  return status;
+}
 
 const EVENT_COLUMNS = `
   id, organizer_id, name, starts_at, location, capacity, price_cents, status, created_at
@@ -51,10 +76,11 @@ export async function cancelPublishedEvent(
     if (!locked) {
       return { ok: false, reason: "missing" };
     }
-    if (locked.status === "cancelled") {
+    const rejection = cancellationRejection(locked.status);
+    if (rejection === "already_cancelled") {
       return { ok: false, reason: "already_cancelled", event: locked };
     }
-    if (locked.status !== "published") {
+    if (rejection === "not_published") {
       return { ok: false, reason: "not_published", event: locked };
     }
 
