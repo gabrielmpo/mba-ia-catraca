@@ -37,7 +37,7 @@ Gateway sempre simulado. Nenhuma chave de pagamento real.
 3. R05 tem uma definição (`src/lib/seats.ts`). R07: compra em transação com `SELECT ... FOR UPDATE` na linha de `events`. Não reimplementar vagas nem o lock.
 4. Resposta tardia do gateway só altera ticket `pending` (`UPDATE ... WHERE status = 'pending'`).
 5. Área `/organizer`: `requireRole('organizer')` + evento do dono. Evento alheio não revela nome, números nem ingressos (R13).
-6. Quem implementa não avalia. Avaliação em agente de contexto separado, contra o `contract.md`. Relatório novo em `docs/features/<ID>-<slug>/reports/`; relatórios não são editados depois de commitados.
+6. Quem implementa não avalia. Avaliação em agente de contexto separado, contra o `contract.md`. Relatório novo em `docs/features/<ID>-<slug>/eval-NN.md`; relatórios não são editados depois de commitados.
 7. Feature só está concluída com `state.json` atualizado e `latestEvaluationReport` apontando para relatório aprovado.
 8. Documentação em pt-BR; código, identificadores e comentários em en-US.
 9. Wave 4 (F04 ∥ F05) usa branch e worktree próprios, em paralelo, integrados por PR.
@@ -48,12 +48,12 @@ Gateway sempre simulado. Nenhuma chave de pagamento real.
 - Autor e committer: `gabrielmpo <109106981+gabrielmpo@users.noreply.github.com>`.
 - Conventional Commits em português, por exemplo: `docs: define PRD, specs e contratos do projeto Catraca`, `feat: implementa autenticação e seed da F01`.
 - Sem trailer `Co-authored-by`. Sem menção a bots ou ferramentas de IA na mensagem.
-- Branch de feature: `feat/F0X-<slug>`. Wave 0: `chore/wave-0-foundation`.
+- Branch de feature: `feat/f0x-<slug>`. Wave 0: `chore/wave-0-foundation`.
 
 ## Isolamento da avaliação
 
 - O avaliador recebe o repositório e o contrato; não recebe o raciocínio do implementador.
-- Cada avaliação gera um arquivo novo `reports/<YYYY-MM-DD>-<hhmm>-<sha7>.md` com data, commit, ferramenta, modelo e veredito por item com evidência.
+- Cada avaliação gera um arquivo novo `docs/features/<ID>-<slug>/eval-NN.md` com data, commit, ferramenta, modelo e veredito por item com evidência.
 - Item reprovado volta para correção e para uma nova avaliação.
 - Critérios `[main]` (encontro F04×F05 e painel) são reexecutados na `main` depois do merge.
 
