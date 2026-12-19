@@ -1,0 +1,9 @@
+<section id="cancel-slot">
+  <% if (event.status === "published") { %>
+    <h2>Cancelar evento</h2>
+    <p>O cancelamento é irreversível. Ingressos confirmados serão estornados e pendentes serão cancelados.</p>
+    <form method="post" action="/organizer/events/<%= event.id %>/cancel">
+      <button type="submit">Cancelar evento</button>
+    </form>
+  <% } %>
+</section>
