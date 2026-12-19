@@ -263,4 +263,4 @@ Cobertura das regras:
 
 Spec → plano → contrato (por feature) → implementação em branch própria → avaliação por agente de contexto separado → correção → nova avaliação → merge por PR.
 
-Relatórios em `docs/features/<ID>-<slug>/reports/` são imutáveis (um arquivo novo por avaliação). Quem implementa não avalia. O arquivo `state.json` registra status, wave, dependências e o caminho do relatório mais recente.
+Relatórios em `docs/features/<ID>-<slug>/eval-NN.md` são imutáveis (um arquivo novo por avaliação). Quem implementa não avalia. O arquivo `state.json` registra status, wave, dependências e o caminho do relatório mais recente.
