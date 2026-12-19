@@ -21,13 +21,13 @@
     },
     "F02": {
       "name": "Gestão de Eventos, Vitrine Pública e Listagem de Parceiros",
-      "status": "pending",
+      "status": "done",
       "wave": 2,
       "dependsOn": ["F01"],
       "spec": "docs/features/F02-events-showcase/spec.md",
       "plan": "docs/features/F02-events-showcase/plan.md",
       "contract": "docs/features/F02-events-showcase/contract.md",
-      "latestEvaluationReport": null
+      "latestEvaluationReport": "docs/features/F02-events-showcase/eval-01.md"
     },
     "F03": {
       "name": "Compras, Controle de Concorrência (R07), Gateway Simulado e API de Compras/Ingressos",

@@ -15,6 +15,10 @@ export function newUserId(): string {
   return `usr_${randomSuffix(8)}`;
 }
 
+export function newEventId(): string {
+  return `evt_${randomSuffix(8)}`;
+}
+
 export function newSessionId(): string {
   return randomBytes(32).toString("hex");
 }

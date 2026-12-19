@@ -22,6 +22,7 @@ import {
   normalizeEmail,
 } from "./auth/users.js";
 import { verifyPassword } from "./lib/password.js";
+import { registerEventRoutes } from "./events/routes.js";
 
 function asyncHandler(
   handler: (req: Request, res: Response, next: NextFunction) => Promise<void>,
@@ -66,13 +67,6 @@ export function createApp() {
 
   app.get("/health", (_req, res) => {
     res.status(200).json({ status: "ok" });
-  });
-
-  app.get("/", (req, res) => {
-    res.render("home", {
-      title: "Catraca",
-      currentUser: req.currentUser ?? null,
-    });
   });
 
   app.get("/register", (req, res) => {
@@ -193,6 +187,8 @@ export function createApp() {
   });
 
   app.use("/api/partner", requirePartnerApiKey);
+
+  registerEventRoutes(app);
 
   app.use((req, res) => {
     if (req.path.startsWith("/api/")) {
